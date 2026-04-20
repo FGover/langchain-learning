@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昆明五一4日游 · 旅行攻略</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-light: #e8f0fe;
+            --accent: #ff6b35;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #202124;
+            --text-secondary: #5f6368;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 420px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://store.is.autonavi.com/showpic/ffcd96427735fd6522c3149398cf7ab5') center/cover;
+            opacity: 0.25;
+        }
+        .hero-content { position: relative; z-index: 1; color: #fff; }
+        .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.15rem; opacity: 0.9; }
+
+        /* Weather Banner */
+        .weather-banner {
+            background: linear-gradient(90deg, #fff9e6, #fff3cd);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .weather-day {
+            text-align: center;
+            padding: 8px 20px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+        }
+        .weather-day .day-label { font-size: 0.85rem; color: var(--text-secondary); }
+        .weather-day .weather-icon { font-size: 1.6rem; margin: 4px 0; }
+        .weather-day .temp { font-weight: 600; font-size: 1.1rem; }
+        .weather-day .weather-desc { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Day Section */
+        .day-section {
+            margin-bottom: 50px;
+        }
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--primary);
+        }
+        .day-badge {
+            background: var(--primary);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+        .day-title { font-size: 1.4rem; font-weight: 600; }
+        .day-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-top: 2px; }
+
+        /* Route Arrow */
+        .route-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Card Grid */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: #e0e0e0;
+        }
+
+        .card-body { padding: 20px; }
+        .card-body h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+        .card-body .address { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px; }
+        .card-body .info-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+        .card-body .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .tag-level { background: #fff3e0; color: #e65100; }
+        .tag-rating { background: #e8f5e9; color: #2e7d32; }
+        .tag-time { background: var(--primary-light); color: var(--primary); }
+        .card-body .desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
+
+        .taxi-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .taxi-btn:hover { opacity: 0.9; }
+
+        /* Map Section */
+        .map-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .map-section h2 { font-size: 1.5rem; margin-bottom: 12px; }
+        .map-section p { color: var(--text-secondary); margin-bottom: 20px; }
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .map-btn:hover { opacity: 0.9; }
+
+        /* Tips */
+        .tips-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        .tips-section h2 { font-size: 1.5rem; margin-bottom: 20px; }
+        .tip-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .tip-item:last-child { border-bottom: none; }
+        .tip-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-content h4 { font-size: 1rem; margin-bottom: 4px; }
+        .tip-content p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { height: 320px; }
+            .cards { grid-template-columns: 1fr; }
+            .weather-banner { gap: 16px; padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>🌸 昆明五一4日游</h1>
+            <p>春城花都 · 石林奇观 · 民族风情 · 滇池风光</p>
+        </div>
+    </div>
+
+    <!-- Weather -->
+    <div class="weather-banner">
+        <div class="weather-day">
+            <div class="day-label">Day 1</div>
+            <div class="weather-icon">⛅</div>
+            <div class="temp">15°C ~ 25°C</div>
+            <div class="weather-desc">多云</div>
+        </div>
+        <div class="weather-day">
+            <div class="day-label">Day 2</div>
+            <div class="weather-icon">🌦️</div>
+            <div class="temp">13°C ~ 26°C</div>
+            <div class="weather-desc">小雨转多云</div>
+        </div>
+        <div class="weather-day">
+            <div class="day-label">Day 3</div>
+            <div class="weather-icon">⛅</div>
+            <div class="temp">14°C ~ 25°C</div>
+            <div class="weather-desc">多云</div>
+        </div>
+        <div class="weather-day">
+            <div class="day-label">Day 4</div>
+            <div class="weather-icon">☀️</div>
+            <div class="temp">15°C ~ 25°C</div>
+            <div class="weather-desc">多云转晴</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Map Link -->
+        <div class="map-section">
+            <h2>🗺️ 行程地图</h2>
+            <p>点击下方按钮，在高德地图 App 中查看完整行程路线</p>
+            <a href="amapuri://workInAmap/createWithToken?polymericId=mcp_4a41a64970014a109029cb660c1f6cf4&from=MCP" class="map-btn">
+                📍 打开高德地图查看行程
+            </a>
+        </div>
+
+        <!-- Day 1 -->
+        <div class="day-section">
+            <div class="day-header">
+                <span class="day-badge">Day 1</span>
+                <div>
+                    <div class="day-title">翠湖公园 → 云南大学 → 金马碧鸡坊</div>
+                    <div class="day-subtitle">📍 市中心经典文化路线 · 步行+打车</div>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <img class="card-img" src="https://store.is.autonavi.com/showpic/ffcd96427735fd6522c3149398cf7ab5" alt="翠湖公园" loading="lazy">
+                    <div class="card-body">
+                        <h3>🏞️ 翠湖公园</h3>
+                        <div class="address">📍 翠湖南路67号</div>
+                        <div class="info-row">
+                            <span class="tag tag-rating">⭐ 4.8分</span>
+                            <span class="tag tag-time">🕐 08:00-22:00</span>
+                        </div>
+                        <p class="desc">昆明市中心的一颗"绿宝石"，四季如春，湖光山色。建议游玩时间2-3小时。</p>
+                        <a href="#" class="taxi-btn" onclick="openTaxi('翠湖公园','102.703621','25.048416','云南大学东陆校区','102.702773','25.055423');return false;">🚕 打车去下一站</a>
+                    </div>
+                </div>
+                <div class="route-arrow">↓ 约1.5km · 打车约6分钟</div>
+                <div class="card">
+                    <img class="card-img" src="https://aos-comment.amap.com/B0FFGKFM09/comment/content_media_external_file_1000112422_ss__1765163909682_22249591.jpg" alt="云南大学" loading="lazy">
+                    <div class="card-body">
+                        <h3>🎓 云南大学（东陆校区）</h3>
+                        <div class="address">📍 华山街道翠湖北路2号</div>
+                        <div class="info-row">
+                            <span class="tag tag-rating">⭐ 百年名校</span>
+                            <span class="tag tag-time">🕐 全天开放</span>
+                        </div>
+                        <p class="desc">中国西南边疆最早建立的综合性大学，校园内银杏大道、会泽院等建筑充满历史韵味。建议游玩1-2小时。</p>
+                        <a href="#" class="taxi-btn" onclick="openTaxi('云南大学东陆校区','102.702773','25.055423','金马碧鸡坊','102.709779','25.033329');return false;">🚕 打车去下一站</a>
+                    </div>
+                </div>
+                <div class="route-arrow">↓ 约2.5km · 打车约10分钟</div>
+                <div class="card">
+                    <img class="card-img" src="https://store.is.autonavi.com/showpic/89297554086bbd6d5af795d0f031a980" alt="金马碧鸡坊" loading="lazy">
+                    <div class="card-body">
+                        <h3>🏛️ 金马碧鸡坊</h3>
+                        <div class="address">📍 金碧街道碧鸡巷2-3号</div>
+                        <div class="info-row">
+                            <span class="tag tag-rating">⭐ 4.7分</span>
+                            <span class="tag tag-time">🕐 24小时开放</span>
+                        </div>
+                        <p class="desc">昆明地标性建筑，始建于明朝宣德年间。夜景尤为壮观，周边美食街众多。建议傍晚前往，游玩1小时。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-section">
+            <div class="day-header">
+                <span class="day-badge">Day 2</span>
+                <div>
+                    <div class="day-title">世界园艺博览园</div>
+                    <div class="day-subtitle">📍 世博园全天深度游 · 5A级景区</div>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <img class="card-img" src="https://store.is.autonavi.com/showpic/d27bf1642c47a8b90217ccc569df93a1" alt="世博园" loading="lazy">
+                    <div class="card-body">
+                        <h3>🌺 世界园艺博览园（世博园）</h3>
+                        <div class="address">📍 白龙路439号</div>
+                        <div class="info-row">
+                            <span class="tag tag-level">🏆 AAAAA级</span>
+                            <span class="tag tag-rating">⭐ 4.5分</span>
+                            <span class="tag tag-time">🕐 08:30-17:00</span>
+                        </div>
+                        <p class="desc">1999年昆明世界园艺博览会会址，汇集国内外各类园林精品。园区面积广阔，建议游玩4-6小时。注意：五一期间可能有小雨，请携带雨具。</p>
+                        <div style="margin-top: 12px; padding: 12px; background: #fff8e1; border-radius: 8px; font-size: 0.85rem; color: #f57f17;">
+                            ☔ <strong>天气提醒：</strong>Day2可能有小雨，建议穿轻便雨衣，带伞游览园区。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="day-section">
+            <div class="day-header">
+                <span class="day-badge">Day 3</span>
+                <div>
+                    <div class="day-title">石林风景区</div>
+                    <div class="day-subtitle">📍 世界自然遗产 · 5A级景区 · 跨区出行</div>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <img class="card-img" src="https://store.is.autonavi.com/showpic/912066c3023facc606936b63ef9c82e2" alt="石林风景区" loading="lazy">
+                    <div class="card-body">
+                        <h3>🗿 石林风景区</h3>
+                        <div class="address">📍 石林街道（距市区约80km）</div>
+                        <div class="info-row">
+                            <span class="tag tag-level">🏆 AAAAA级</span>
+                            <span class="tag tag-rating">⭐ 4.8分</span>
+                            <span class="tag tag-time">🕐 08:00-18:00</span>
+                        </div>
+                        <p class="desc">世界自然遗产，被誉为"天下第一奇观"。喀斯特地貌的典型代表，大小石林、乃古石林各具特色。建议游玩4-5小时。</p>
+                        <div style="margin-top: 12px; padding: 12px; background: #e8f5e9; border-radius: 8px; font-size: 0.85rem; color: #2e7d32;">
+                            🚌 <strong>出行建议：</strong>建议从昆明东部客运站乘坐大巴前往（约1.5小时），或包车/拼车前往。当天往返即可。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="day-section">
+            <div class="day-header">
+                <span class="day-badge">Day 4</span>
+                <div>
+                    <div class="day-title">滇池海埂公园 → 云南民族村 → 官渡古镇</div>
+                    <div class="day-subtitle">📍 滇池风光 · 民族文化 · 古镇韵味</div>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <img class="card-img" src="https://aos-cdn-image.amap.com/sns/ugccomment/d1c193da-0798-4a4a-993c-15ac85397613.jpeg" alt="滇池海埂公园" loading="lazy">
+                    <div class="card-body">
+                        <h3>🌊 滇池海埂公园</h3>
+                        <div class="address">📍 滇池路1318号</div>
+                        <div class="info-row">
+                            <span class="tag tag-rating">⭐ 4.8分</span>
+                            <span class="tag tag-time">🕐 24小时开放</span>
+                        </div>
+                        <p class="desc">滇池湖畔的绝美公园，可近距离观赏滇池风光。建议上午前往，游玩1.5-2小时。</p>
+                        <a href="#" class="taxi-btn" onclick="openTaxi('滇池海埂公园','102.658412','24.958925','云南民族村','102.660893','24.966060');return false;">🚕 打车去下一站</a>
+                    </div>
+                </div>
+                <div class="route-arrow">↓ 约0.8km · 打车约4分钟</div>
+                <div class="card">
+                    <img class="card-img" src="https://store.is.autonavi.com/showpic/7e25b703a2a0a3ffb5b2b6dd9485d14c" alt="云南民族村" loading="lazy">
+                    <div class="card-body">
+                        <h3>🎭 云南民族村</h3>
+                        <div class="address">📍 滇池路1310号</div>
+                        <div class="info-row">
+                            <span class="tag tag-level">🏆 AAAA级</span>
+                            <span class="tag tag-rating">⭐ 4.6分</span>
+                            <span class="tag tag-time">🕐 09:00-21:10</span>
+                        </div>
+                        <p class="desc">汇聚云南26个民族的风情村寨，可体验各民族建筑、歌舞、美食。建议游玩3-4小时。周五周六夜间活动至22:10。</p>
+                        <a href="#" class="taxi-btn" onclick="openTaxi('云南民族村','102.660893','24.966060','官渡古镇','102.755581','24.955125');return false;">🚕 打车去下一站</a>
+                    </div>
+                </div>
+                <div class="route-arrow">↓ 约10km · 打车约20分钟</div>
+                <div class="card">
+                    <img class="card-img" src="https://store.is.autonavi.com/showpic/9badea547d784f320b6944744a55988a" alt="官渡古镇" loading="lazy">
+                    <div class="card-body">
+                        <h3>🏘️ 官渡古镇</h3>
+                        <div class="address">📍 广福路</div>
+                        <div class="info-row">
+                            <span class="tag tag-level">🏆 AAAA级</span>
+                            <span class="tag tag-rating">⭐ 4.7分</span>
+                            <span class="tag tag-time">🕐 24小时开放</span>
+                        </div>
+                        <p class="desc">昆明历史最悠久的古镇之一，保留有金刚塔、土主庙等古迹。推荐品尝官渡粑粑等特色美食。建议游玩2小时。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel Tips -->
+        <div class="tips-section">
+            <h2>💡 旅行贴士</h2>
+            <div class="tip-item">
+                <span class="tip-icon">🌡️</span>
+                <div class="tip-content">
+                    <h4>天气与穿衣</h4>
+                    <p>昆明五一期间气温约13-26°C，早晚温差大。建议携带薄外套、防晒衣，Day2可能有小雨请备雨具。紫外线较强，注意防晒。</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <span class="tip-icon">🚕</span>
+                <div class="tip-content">
+                    <h4>市内交通</h4>
+                    <p>同一天行程内景区间距离较近，可使用打车出行，方便快捷。Day3前往石林建议从东部客运站乘坐大巴或包车。</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <span class="tip-icon">🍜</span>
+                <div class="tip-content">
+                    <h4>美食推荐</h4>
+                    <p>过桥米线、鲜花饼、官渡粑粑、汽锅鸡、野生菌火锅等。翠湖周边和金马碧鸡坊附近有大量美食选择。</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <span class="tip-icon">🎫</span>
+                <div class="tip-content">
+                    <h4>门票信息</h4>
+                    <p>翠湖公园免费；云南大学免费参观；世博园约70元；石林风景区约130元；滇池海埂公园免费；云南民族村约90元；官渡古镇免费。</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <span class="tip-icon">📸</span>
+                <div class="tip-content">
+                    <h4>拍照建议</h4>
+                    <p>翠湖公园清晨光线最佳；金马碧鸡坊夜景适合傍晚拍摄；石林建议穿鲜艳服装与灰色岩石形成对比；滇池日落时分最美。</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>🌸 昆明五一4日游攻略 · 祝您旅途愉快！</p>
+        <p style="margin-top: 6px;">行程已集成至高德地图，点击"打开高德地图查看行程"即可在 App 中导航</p>
+    </footer>
+
+    <script>
+        /**
+         * 打车功能 - 唤起高德地图打车页面
+         */
+        function openTaxi(sname, slon, slat, dname, dlon, dlat) {
+            var url = 'https://uri.amap.com/taxi?&dname=' + encodeURIComponent(dname)
+                + '&dlat=' + dlat + '&dlon=' + dlon
+                + '&sname=' + encodeURIComponent(sname)
+                + '&slat=' + slat + '&slon=' + slon
+                + '&src=mcp&coordinate=gaode&callnative=1';
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
